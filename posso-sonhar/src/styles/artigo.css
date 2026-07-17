@@ -1,0 +1,234 @@
+:root {
+  /*CORES*/
+  --COR_FUNDO: #fbfbd4;
+  --COR_BOTÕES: hsla(338, 68%, 83%, 0.4);
+  --COR_TRAÇADO_BOTÕES: #dba5b9;
+  --COR_LETRA: #040403;
+  --COR_LETRA_OPACIDADE: hsla(60, 14%, 1%, 0.7);
+  /*FONTES*/
+  --FONTE_GRANDSTANDER_PADRAO: "Grandstander", Arial, Helvetica, sans-serif;
+  --FONTE_GOLOS_PADRAO: "Golos Text", Arial, Helvetica, sans-serif;
+  /*BORDAS*/
+  --BORDA_NAV: 2px dashed var(--COR_LETRA);
+  --BOX_SHADOW_CAIXAS: 0 0 10px hsl(60, 14%, 1%, 0.2);
+}
+
+/*CONFIGURAÇÕES DE RESET*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--COR_FUNDO);
+  margin: 0;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+/*SEÇÃO DOS ARTIGOS.*/
+.artigo {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  font-family: var(--FONTE_GOLOS_PADRAO);
+  text-align: justify;
+  margin: 100px auto 30px auto;
+  max-width: 75%;
+  min-height: 50%;
+  border: 2px solid var(--COR_TRAÇADO_BOTÕES);
+  background-color: var(--COR_BOTÕES);
+  border-radius: 35px;
+  padding: 15px 30px;
+}
+
+.artigo__titulo {
+  font-size: 2rem;
+  padding: 10px;
+}
+
+.artigo__subtitulo {
+  font-size: 1.5rem;
+  padding: 10px;
+}
+
+.artigo__texto {
+  font-size: 1.1rem;
+  padding: 10px;
+}
+
+.artigo__tags {
+  padding: 10px;
+}
+
+.artigo__infos {
+  display: grid;
+  grid-template-columns: 47px min-content;
+  grid-template-rows: auto auto;
+  padding: 10px;
+  column-gap: 10px;
+}
+
+.artigo__infos img {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  justify-self: start;
+}
+
+.artigo__infos time {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.artigo__infos p {
+  grid-column: 2;
+  grid-row: 1;
+  text-decoration: none;
+  color: var(--COR_LETRA);
+}
+
+/*SEÇÃO DOS COMENTÁRIOS.*/
+.comentarios {
+  display: flex;
+  flex-direction: column;
+  margin: 10px auto 10px auto;
+  border: 2px solid var(--COR_TRAÇADO_BOTÕES);
+  background-color: var(--COR_BOTÕES);
+  border-radius: 35px;
+  box-shadow: var(--BOX_SHADOW_CAIXAS);
+  font-family: var(--FONTE_GOLOS_PADRAO);
+  max-width: 75%;
+  padding: 15px;
+}
+
+.comentarios__input {
+  display: grid;
+  grid-template-columns: 47px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  margin-bottom: 10px;
+}
+
+.comentarios__input textarea {
+  min-width: 75%;
+  resize: none;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid #040403;
+  outline: none;
+  font-family: var(--FONTE_GRANDSTANDER_PADRAO);
+  font-size: 1rem;
+  overflow: hidden;
+  height: 40px;
+}
+
+.comentarios__input textarea::placeholder {
+  font-family: var(--FONTE_GRANDSTANDER_PADRAO);
+  color: var(--COR_LETRA);
+  opacity: 1;
+}
+
+.comentarios__input button {
+  grid-column: 3;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.comentarios__usuarios {
+  display: grid;
+  grid-template-columns: 47px 1fr auto;
+  grid-template-rows: auto auto auto;
+  column-gap: 10px;
+  row-gap: 6px;
+
+  align-items: start;
+  justify-items: start;
+  width: 100%;
+  margin-top: 20px;
+}
+
+
+.comentarios__usuarios .iconeUsuario {
+  grid-column: 1;
+  grid-row: 1/ span 3;
+}
+
+.comentarios__cabecalho {
+  display: flex;
+  gap: 10px;
+}
+
+.comentarios__cabecalho time {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+
+.comentarios__cabecalho p,
+.comentarios__cabecalho time {
+  opacity: 0.75;
+}
+
+.comentarios__conteudo {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.comentarios__metricas {
+  grid-column: 2;
+  grid-row: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comentarios__botao {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.artigo__addfotos {
+  display: block;
+  margin: 30px auto;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.artigo__containerFotos {
+  display: flex;
+  gap: 30px;
+  margin: 20px;
+}
+
+.artigo__fotos {
+  border: 1px dashed var(--COR_TRAÇADO_BOTÕES);
+  width: 250px;
+  height: 250px;
+  object-fit: scale-down;
+}
+
+@media (max-width: 1000px) {
+  .artigo__containerFotos {
+    flex-direction: column;
+    align-items: center;
+  }
+}
